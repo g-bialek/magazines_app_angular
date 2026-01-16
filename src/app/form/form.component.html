@@ -1,0 +1,65 @@
+<div class={{moneyForm}}>
+    <span>Twoje zarobki z poprzedniego roku: <input [(ngModel)]="formText" type="password" id="zarobkiInput" (input)="testText()" value="{{formText}}"> EUR</span>
+    <p class={{textClass}}>I tak widzimy, ze twoje zarobki to: {{formText  | currency:"EUR" :'symbol':'1.3-3'}}</p>
+</div>
+
+<div class="{{timewritings}}">
+    <p>Twoje zarobki są idealne</p>
+    <br>
+    <div class="czasopisma {{showCzasopisma}}">
+        <div *ngFor="let one of linki_czasopism, index as y" class="container {{showCzasopisma}}">
+        <img src="http://atarionline.pl/biblioteka/czasopisma/img/{{one}}" alt="okładka czasopisma" (click)="testFn(y)">
+        </div>
+    </div>
+    <div class="biblioteka {{showBiblioteka}}">
+        <div class="setter">
+            <div *ngFor=" let years of listaLat">
+                <button class="{{showBiblioteka}}" (click)="showNumery(years)">{{years}}</button>
+            </div>
+        </div>  
+        <br>
+        <div class="table {{showBiblioteka}}">
+            <table class="tableCells">
+                <thead>
+                    <tr>
+                        <td class="cell">strona tytułowa</td>
+                        <td class="cell">plik</td>
+                        <td class="cell">pismo</td>
+                        <td class="cell">darczyńcy</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let wydanie of wybraneNumery">
+                        <td>
+                            <img src="http://atarionline.pl/biblioteka/czasopisma/{{aktualnieWybrane}}/{{wydanie.miniaturka}}">
+                        </td>
+                        <td>
+                            <span>format: {{wydanie.format}}</span>
+                            <br>
+                            <span>rozmiar: </span>
+                            <br>
+                            <span>stron: {{wydanie.stron}}</span>
+                            <br>
+                            <span>plik: <a href="http://atarionline.pl/biblioteka/czasopisma/{{aktualnieWybrane}}/{{wydanie.plik}}">plik</a></span>
+                        </td>
+                        <td>
+                            <span>nazwa: {{wydanie.nazwa}}</span>
+                            <br>
+                            <span>numer: {{wydanie.numer != undefined ? wydanie.numer : wydanie.$.brak}}</span>
+                            <br>
+                            <span>wydawca: {{wydanie.wydawca}}</span>
+                        </td>
+                        <td>
+                            <span>skan: {{wydanie.skan}}</span>
+                            <br>
+                            <span>przetworzenie: {{wydanie.przetworzenie}}</span>
+                            <br>
+                            <span>podesłał: {{wydanie.podeslal}}</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <button class="backBtn {{showBiblioteka}}" (click)="goBack()">BACK</button>
+</div>
